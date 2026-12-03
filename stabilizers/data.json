@@ -1,0 +1,20 @@
+{
+  "title": "Тестування стабілізаторів напруги",
+  "columns": {
+    "model": "Стабілізатор",
+    "vin": "Uвх, В",
+    "status": "Статус",
+    "ocp": "Захист (OCP), А",
+    "vout_nom": "Uвих ном., В",
+    "notes": "Примітки"
+  },
+  "statuses": ["Працює", "Не працює", "Нестабільно"],
+  "tests": [
+    {"model": "Mean Well NID65-5", "vin": 7,  "status": "Не працює", "ocp": null, "vout_nom": 5, "notes": "Не запускається"},
+    {"model": "Mean Well NID65-5", "vin": 8,  "status": "Працює",    "ocp": 8.0,  "vout_nom": 5, "notes": ""},
+    {"model": "Mean Well NID65-5", "vin": 9,  "status": "Працює",    "ocp": 8.5,  "vout_nom": 5, "notes": ""},
+    {"model": "Mean Well NID65-5", "vin": 10, "status": "Працює",    "ocp": 9.0,  "vout_nom": 5, "notes": ""},
+    {"model": "Mean Well NID65-5", "vin": 11, "status": "Працює",    "ocp": 9.5,  "vout_nom": 5, "notes": ""},
+    {"model": "Mean Well NID65-5", "vin": 12, "status": "Працює",    "ocp": 9.5,  "vout_nom": 5, "notes": "Струм захисту не зростає далі (як при 11 В)"}
+  ]
+}
