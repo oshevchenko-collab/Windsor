@@ -8,13 +8,115 @@
     "vout_nom": "Uвих ном., В",
     "notes": "Примітки"
   },
-  "statuses": ["Працює", "Не працює", "Нестабільно"],
+  "statuses": [
+    "Працює",
+    "Не працює",
+    "Нестабільно"
+  ],
   "tests": [
-    {"model": "Mean Well NID65-5", "vin": 7,  "status": "Не працює", "ocp": null, "vout_nom": 5, "notes": "Не запускається"},
-    {"model": "Mean Well NID65-5", "vin": 8,  "status": "Працює",    "ocp": 8.0,  "vout_nom": 5, "notes": ""},
-    {"model": "Mean Well NID65-5", "vin": 9,  "status": "Працює",    "ocp": 8.5,  "vout_nom": 5, "notes": ""},
-    {"model": "Mean Well NID65-5", "vin": 10, "status": "Працює",    "ocp": 9.0,  "vout_nom": 5, "notes": ""},
-    {"model": "Mean Well NID65-5", "vin": 11, "status": "Працює",    "ocp": 9.5,  "vout_nom": 5, "notes": ""},
-    {"model": "Mean Well NID65-5", "vin": 12, "status": "Працює",    "ocp": 9.5,  "vout_nom": 5, "notes": "Струм захисту не зростає далі (як при 11 В)"}
+    {
+      "model": "Mean Well NID65-5",
+      "vin": 7,
+      "status": "Не працює",
+      "ocp": null,
+      "vout_nom": 5,
+      "notes": "Не запускається"
+    },
+    {
+      "model": "Mean Well NID65-5",
+      "vin": 8,
+      "status": "Працює",
+      "ocp": 8.0,
+      "vout_nom": 5,
+      "notes": ""
+    },
+    {
+      "model": "Mean Well NID65-5",
+      "vin": 9,
+      "status": "Працює",
+      "ocp": 8.5,
+      "vout_nom": 5,
+      "notes": ""
+    },
+    {
+      "model": "Mean Well NID65-5",
+      "vin": 10,
+      "status": "Працює",
+      "ocp": 9.0,
+      "vout_nom": 5,
+      "notes": ""
+    },
+    {
+      "model": "Mean Well NID65-5",
+      "vin": 11,
+      "status": "Працює",
+      "ocp": 9.5,
+      "vout_nom": 5,
+      "notes": ""
+    },
+    {
+      "model": "Mean Well NID65-5",
+      "vin": 12,
+      "status": "Працює",
+      "ocp": 9.5,
+      "vout_nom": 5,
+      "notes": "Струм захисту не зростає далі (як при 11 В)"
+    },
+    {
+      "model": "Mean Well NID100-12",
+      "vin": 18,
+      "status": "Працює",
+      "ocp": 7.0,
+      "vout_nom": 12,
+      "notes": ""
+    },
+    {
+      "model": "Mean Well NID100-12",
+      "vin": 19,
+      "status": "Працює",
+      "ocp": 7.5,
+      "vout_nom": 12,
+      "notes": ""
+    },
+    {
+      "model": "Mean Well NID100-12",
+      "vin": 20,
+      "status": "Працює",
+      "ocp": 8.0,
+      "vout_nom": 12,
+      "notes": ""
+    },
+    {
+      "model": "Mean Well NID100-12",
+      "vin": 21,
+      "status": "Працює",
+      "ocp": 8.5,
+      "vout_nom": 12,
+      "notes": "10 хв безперервної роботи"
+    },
+    {
+      "model": "Mean Well NID100-12",
+      "vin": 22,
+      "status": "Працює",
+      "ocp": 9.0,
+      "vout_nom": 12,
+      "notes": ""
+    },
+    {
+      "model": "Mean Well NID100-12",
+      "vin": 23,
+      "status": "Працює",
+      "ocp": 9.5,
+      "vout_nom": 12,
+      "notes": ""
+    },
+    {
+      "model": "Mean Well NID100-12",
+      "vin": 24,
+      "status": "Працює",
+      "ocp": 10.0,
+      "vout_nom": 12,
+      "notes": "Захист на 10 А; стабільна робота на 9 А"
+    }
   ]
 }
