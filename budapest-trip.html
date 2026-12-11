@@ -1,0 +1,259 @@
+<title>Budapest 29–31 December</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one long, phone-friendly itinerary. Hero, "book now" strip, arrival decision, three day timelines, eateries, guide options, budget, sources. */
+:root{
+  --bg:#eef2f1; --surface:#ffffff; --ink:#16302b; --muted:#566b66; --line:#d3dcda; --soft:#e2eae8;
+  --accent:#a3242f; --gold:#8f5f08; --ok:#2f7d4f; --warn:#a85a00;
+  --walk:#4f6b63; --metro:#2b5b9c; --bus:#7a4d9e; --tram:#b5452a; --taxi:#8f5f08;
+  --f-display:"Unbounded","Manrope",system-ui,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1a18; --surface:#15241f; --ink:#e7efe9; --muted:#9db1aa; --line:#2a3d37; --soft:#1c2e29;
+  --accent:#e0606a; --gold:#e3b34c; --ok:#76c795; --warn:#f0a050;
+  --walk:#9db1aa; --metro:#7fa8e8; --bus:#c69ae6; --tram:#ee8a6c; --taxi:#e3b34c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1a18; --surface:#15241f; --ink:#e7efe9; --muted:#9db1aa; --line:#2a3d37; --soft:#1c2e29;
+  --accent:#e0606a; --gold:#e3b34c; --ok:#76c795; --warn:#f0a050;
+  --walk:#9db1aa; --metro:#7fa8e8; --bus:#c69ae6; --tram:#ee8a6c; --taxi:#e3b34c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(20px,4vw,26px);margin-bottom:12px}
+h3{font-size:15px}
+a{color:var(--accent)}
+.label{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+section{padding-block:26px;border-top:1px solid var(--line)}
+.hero{padding-block:34px 22px}
+.hero h1{font-size:clamp(28px,6vw,46px);line-height:1.05}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);max-width:62ch;margin:12px 0 0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.fact b{display:block;font-family:var(--f-display);font-size:16px;margin-top:2px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.box + .box{margin-top:12px}
+.todo{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.todo li{display:flex;gap:10px;align-items:flex-start}
+.todo li::before{content:"";flex:none;width:14px;height:14px;border:2px solid var(--accent);border-radius:3px;margin-top:4px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+.win{color:var(--ok);font-weight:700}
+.verdict{margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--soft)}
+.verdict b{color:var(--accent)}
+.day{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.day .meta{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.tl{list-style:none;margin:10px 0 0;padding:0}
+.tl > li{position:relative;padding:8px 0 8px 74px;min-width:0}
+.tl .t{position:absolute;left:0;top:10px;width:58px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.tl .d{position:absolute;left:61px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.tl .eat .d{background:var(--gold)} .tl .eve .d{background:var(--accent)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:baseline}
+.row > *{min-width:0}
+.row h4{margin:0;font-size:15px}
+.cost{font-family:var(--f-mono);font-size:12px;white-space:nowrap}
+.free{color:var(--ok)}
+.tl p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.leg{position:relative;padding:0 0 0 74px;font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.leg::before{content:"";position:absolute;left:65px;top:-6px;bottom:-6px;border-left:2px dotted var(--line)}
+.mode{font-family:var(--f-mono);font-size:11px;border-radius:4px;padding:1px 6px;color:var(--surface);background:var(--walk)}
+.mode.metro{background:var(--metro)} .mode.bus{background:var(--bus)} .mode.tram{background:var(--tram)} .mode.taxi{background:var(--taxi)}
+.kind{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;margin-right:6px}
+.eat .kind{color:var(--gold)} .eve .kind{color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.cards .box{margin:0}
+.cards h3{margin-bottom:4px}
+.cards p{margin:4px 0 0;font-size:14px}
+.warn{color:var(--warn)}
+.small{font-size:13px;color:var(--muted)}
+ul.plain{margin:6px 0 0;padding-left:18px} ul.plain li{margin:3px 0}
+footer{padding-block:24px 44px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+@media (max-width:480px){.tl > li{padding-left:60px}.tl .t{width:48px;font-size:11px}.tl .d{left:49px}.leg{padding-left:60px}.leg::before{left:53px}}
+</style>
+
+<header class="wrap hero">
+  <div class="label">Tue 29 – Thu 31 December 2026 · 3 travellers</div>
+  <h1>Budapest on foot from <em>Károly körút 3c</em></h1>
+  <p>Land at 12:00 on the 29th, fly out at 17:30 on the 31st. That gives you one half day, one full day and one morning, so the plan keeps everything within walking distance of the apartment and uses transport only where it saves real time. Sunset is around 15:55, so the best views are scheduled for the hour before it.</p>
+  <div class="facts">
+    <div class="fact"><span class="label">Airport to flat</span><b>Bus 100E</b></div>
+    <div class="fact"><span class="label">Local guide</span><b>Wed 30th</b></div>
+    <div class="fact"><span class="label">Leave for airport</span><b>13:45, 31st</b></div>
+    <div class="fact"><span class="label">Rate used</span><b>≈ 385 HUF/€</b></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section>
+  <h2>Book this week</h2>
+  <div class="box"><ul class="todo">
+    <li><span><b>Parliament interior tour</b> (Day 3). Advance tickets are sold only online at jegymester.hu/parlament, in timed slots. Tours can be cancelled on days when the parliament sits.</span></li>
+    <li><span><b>Private guide for Wed 30th</b>. Guides get booked in the Christmas week. Ask for a written quote for 3 people.</span></li>
+    <li><span><b>Széchenyi bath</b> ticket for the evening of the 30th. Buy online to skip the queue. Check that the sections you want are open.</span></li>
+    <li><span><b>Kőleves</b> table for the evening of the 30th. The canteens (étkezde) don't take bookings.</span></li>
+  </ul></div>
+</section>
+
+<section>
+  <h2>Airport to the flat: bus or taxi?</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th></th><th>Bus 100E</th><th>Taxi</th></tr></thead>
+    <tbody>
+      <tr><td>Cost for 3</td><td class="win">7,500 HUF (≈ €19.50)<br><span class="small">2,500 HUF each, one ticket per person</span></td><td>≈ 10,500–13,000 HUF (≈ €27–34)<br><span class="small">metered, airport base fare included</span></td></tr>
+      <tr><td>Time</td><td>≈ 40 min, runs 24/7</td><td>≈ 30–45 min</td></tr>
+      <tr><td>Drop-off</td><td>Stops at <b>Astoria</b>, then Deák Ferenc tér. Astoria is about 1 min from Károly körút 3.</td><td>At the door</td></tr>
+      <tr><td>Tickets</td><td>Card reader on board (Pay&amp;GO) or the BudapestGO app. A normal BKK ticket is not valid on 100E.</td><td>Use the official Főtaxi rank outside arrivals, or order in an app. Never accept a ride from someone approaching you in the hall.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="verdict"><b>Take the 100E.</b> It drops you almost at the door and saves about €8–14 for the three of you. Take a taxi only if you have heavy cases, the bus is packed, or you are tired after the flight. Whichever you pick, tell the host you will arrive around 14:00 and ask about early check-in or leaving bags.</div>
+  <div class="box" style="margin-top:12px"><h3>Return on 31 December</h3>
+    <p class="small" style="margin:6px 0 0">Walk 5 min to Deák Ferenc tér and take the 100E at <b>13:45</b>. You reach the airport around 14:30–14:45, which gives you about 3 hours before an 17:30 departure. New Year's Eve traffic and a busy terminal are the reason for the buffer. Buy the return tickets in the app the night before.</p></div>
+  <p class="small">I could not confirm which exact building Károly körút 3c is. Sources place Károly körút 3 right at the Astoria stop, but check your host's directions.</p>
+</section>
+
+<section>
+  <h2>Getting around</h2>
+  <div class="cards">
+    <div class="box"><h3>Mostly walking</h3><p>Days 1 and 3 are almost entirely on foot. Day 2 needs a few rides.</p></div>
+    <div class="box"><h3>Single ticket</h3><p><b class="num">500 HUF</b> (≈ €1.30), 700 HUF from the driver. Validate it. Inspectors fine heavily.</p></div>
+    <div class="box"><h3>Travel cards</h3><p>24 h <b class="num">2,750 HUF</b>, 72 h <b class="num">5,750 HUF</b>. You need about 5–6 rides in total, so singles cost the same. Skip the Budapest Card.</p></div>
+  </div>
+</section>
+
+<!-- DAY 1 -->
+<section id="day1">
+  <div class="day"><h2>Day 1 · Tue 29 Dec · Pest at dusk</h2><span class="meta">≈ 5 km on foot · sunset 15:55</span></div>
+  <p class="small" style="margin:0">Short and easy after the flight. The route goes from the flat to the Basilica, past Parliament, along the Danube and back through the Christmas markets.</p>
+  <ol class="tl">
+    <li><span class="t num">12:00</span><span class="d"></span><div class="row"><h4>Land at Budapest airport</h4></div><p>Passport control and bags take about 45 min.</p></li>
+    <li><span class="t num">13:15</span><span class="d"></span><div class="row"><h4>Bus 100E to Astoria</h4><span class="cost num">7,500 HUF for 3</span></div><p>Drop bags at the flat. Check-in is often 14:00–15:00.</p></li>
+    <li class="eat"><span class="t num">14:30</span><span class="d"></span><div class="row"><h4><span class="kind">eat</span>Kádár Étkezde, Klauzál tér 9</h4><span class="cost num">≈ 4,300 HUF</span></div><p>A canteen from 1959 that reopened in late 2025. Cash only, lunch service until about 16:30, closed Sunday and Monday. Order the daily set, <i>sólet</i> or <i>főzelék</i>. 10 min walk from the flat.</p></li>
+    <li class="leg" style="padding-top:0"><span class="mode">walk</span><span>to St Stephen's Basilica · 14 min · 1 km</span></li>
+    <li><span class="t num">15:30</span><span class="d"></span><div class="row"><h4>St Stephen's Basilica and panorama terrace</h4><span class="cost num">≈ 6,800 HUF</span></div><p>The ticket for church, treasury and terrace. The church alone is about 2,600 HUF. Go up before sunset for the 360° view. The ticket office is off the square, not inside the church. Confirm the terrace's last entry for the day.</p></li>
+    <li class="eve"><span class="t num">16:30</span><span class="d"></span><div class="row"><h4><span class="kind">evening</span>Advent Basilica market</h4><span class="cost free">free entry</span></div><p>The market on Szent István tér runs until 1 January. Mulled wine and <i>kürtőskalács</i>.</p></li>
+    <li class="leg"><span class="mode">walk</span><span>to Parliament · 15 min · 1.1 km</span></li>
+    <li><span class="t num">17:15</span><span class="d"></span><div class="row"><h4>Parliament from outside and the Shoes on the Danube</h4><span class="cost free">free</span></div><p>The building is lit after dark. The shoe memorial is on the river bank 600 m south.</p></li>
+    <li class="leg"><span class="mode">walk</span><span>Danube promenade to the Chain Bridge · 15 min · 1.2 km</span></li>
+    <li class="eve"><span class="t num">18:15</span><span class="d"></span><div class="row"><h4><span class="kind">evening</span>Chain Bridge at night</h4><span class="cost free">free</span></div><p>Walk to the middle for the lit castle on one side and Parliament on the other. This is the best free view in the city. Skip it if you are tired.</p></li>
+    <li class="eve"><span class="t num">18:45</span><span class="d"></span><div class="row"><h4><span class="kind">evening</span>Vörösmarty tér Christmas market</h4><span class="cost free">free entry</span></div><p>Open until 31 December, about 21:00 (later Fri/Sat). 10 min from the bridge. Food here costs roughly double the restaurants, so only have a snack.</p></li>
+    <li class="leg"><span class="mode">walk</span><span>to Király utca · 14 min · 1 km</span></li>
+    <li class="eat"><span class="t num">19:45</span><span class="d"></span><div class="row"><h4><span class="kind">eat</span>Frici Papa Kifőzde, Király utca 55</h4><span class="cost num">≈ 3,500–5,500 HUF</span></div><p>A classic <i>kifőzde</i>: stuffed cabbage, goulash, <i>rántott</i> (breaded) dishes. Reviews are mixed, so treat it as honest comfort food. 9 min walk home.</p></li>
+  </ol>
+</section>
+
+<!-- DAY 2 -->
+<section id="day2">
+  <div class="day"><h2>Day 2 · Wed 30 Dec · Guide, Buda and the baths</h2><span class="meta">the only full day</span></div>
+  <ol class="tl">
+    <li><span class="t num">09:00</span><span class="d"></span><div class="row"><h4>Breakfast at a local bakery near the flat</h4><span class="cost num">≈ 1,500 HUF</span></div><p>Coffee and <i>pogácsa</i> or a pastry from a <i>pékség</i>. Don't eat much, as lunch is at 13:30.</p></li>
+    <li><span class="t num">09:30</span><span class="d"></span><div class="row"><h4>Private guided walk, 3.5 h</h4><span class="cost num">≈ €200–260 for 3</span></div><p>Meet at Deák Ferenc tér. Suggested route: Chain Bridge, then up Castle Hill, then Fisherman's Bastion and Matthias Church (the guide can get you in quickly), the Royal Palace courtyards, and the Buda side of the river. See the guide section below.</p></li>
+    <li class="leg"><span class="mode">walk</span><span>or <span class="mode">bus</span> bus 16 from Deák tér to Dísz tér · 12 min · 500 HUF each</span></li>
+    <li><span class="t num">—</span><span class="d"></span><div class="row"><h4>Optional: Castle funicular</h4><span class="cost num">4,500 HUF one way</span></div><p>A pricey novelty (5,500 HUF return). The climb on foot from Clark Ádám tér takes about 10 min and is free.</p></li>
+    <li><span class="t num">—</span><span class="d"></span><div class="row"><h4>Fisherman's Bastion and Matthias Church</h4><span class="cost num">terraces free</span></div><p>The lower terraces are free. The upper-tower fee varies across sources (about 1,700–4,800 HUF), so ask the guide. Church ticket prices are listed at matyas-templom.hu/prices.</p></li>
+    <li class="leg"><span class="mode">tram</span><span>or bus back to Pest · 20 min · 500 HUF each</span></li>
+    <li class="eat"><span class="t num">13:30</span><span class="d"></span><div class="row"><h4><span class="kind">eat</span>Akácfa Étkezde, Akácfa utca (District VII)</h4><span class="cost num">≈ 3,000–4,500 HUF</span></div><p>Office workers queue for generous plates at low prices. Open Monday to Friday, 11:00–15:15, best at 12:00–14:00. About 10–15 min on foot from the flat. Check the house number on a map.</p></li>
+    <li><span class="t num">14:45</span><span class="d"></span><div class="row"><h4>Walk the Jewish Quarter</h4><span class="cost free">exteriors free</span></div><p>The Dohány Street Synagogue from outside, Kazinczy utca, Rumbach synagogue and the Gozsdu passage. <b>Interior:</b> the latest figure I found is 14,500 HUF each (≈ €38) with a 45-min guided tour and the museum. Older sources are lower. Last entry is about an hour before closing, and winter hours may close at 16:00. Closed on Saturdays.</p></li>
+    <li class="leg"><span class="mode metro">M1</span><span>Deák Ferenc tér to Széchenyi fürdő · 12 min · 500 HUF each</span></li>
+    <li class="eve"><span class="t num">17:00</span><span class="d"></span><div class="row"><h4><span class="kind">evening</span>Széchenyi thermal bath</h4><span class="cost num">≈ 13,500–14,500 HUF</span></div><p>The outdoor pools steaming in the cold are the signature winter experience. The price is for a weekday entry with a locker. A private cabin costs more. Bring swimsuits and flip-flops. The last entry is 1 hour before closing at 20:00. One listing says the women's thermal section is closed for renovation from 7 December, so check this before you buy.</p></li>
+    <li class="leg"><span class="mode metro">M1</span><span>back to Deák Ferenc tér · 12 min</span></li>
+    <li class="eat"><span class="t num">20:15</span><span class="d"></span><div class="row"><h4><span class="kind">eat</span>Kőleves, Kazinczy utca 41</h4><span class="cost num">≈ 5,000–8,000 HUF</span></div><p>Modern Hungarian cooking in the old Jewish Quarter. It is popular with locals, though not a canteen. Book ahead. Ruin bars such as Szimpla Kert are a few steps away, but expect crowds of tourists there.</p></li>
+  </ol>
+  <div class="box" style="margin-top:12px"><h3>Szentendre: does a trip outside Budapest make sense?</h3>
+    <p class="small" style="margin:6px 0 0"><b>Not on this trip.</b> The HÉV suburban train (line H5) takes about 40 min each way from Batthyány tér. With a guided morning, sunset at 15:55 and only one full day, you would get about 90 minutes in daylight. You would also lose the bath, which is the better use of the evening. Szentendre is worth it on a longer stay with a free day. If you insist, drop the Jewish Quarter and take the 14:00 train.</p></div>
+</section>
+
+<!-- DAY 3 -->
+<section id="day3">
+  <div class="day"><h2>Day 3 · Thu 31 Dec · Market, Parliament, home</h2><span class="meta">out of the flat by 13:45</span></div>
+  <p class="small" style="margin:0">New Year's Eve. Some places shorten their hours, so confirm opening times for the Market Hall and any restaurant you rely on.</p>
+  <ol class="tl">
+    <li><span class="t num">08:30</span><span class="d"></span><div class="row"><h4>Pack and leave your bags at the flat</h4></div><p>Ask the host if you can leave them until 13:30.</p></li>
+    <li class="leg"><span class="mode">walk</span><span>via Múzeum körút and Kálvin tér · 20 min · 1.6 km</span></li>
+    <li class="eat"><span class="t num">09:00</span><span class="d"></span><div class="row"><h4><span class="kind">eat</span>Great Market Hall (Nagy Vásárcsarnok)</h4><span class="cost num">≈ 2,000–3,500 HUF</span></div><p>Ground floor: paprika, salami, pickles, Tokaji wine to take home. Upstairs: <i>lángos</i> (fried dough with sour cream and cheese) and sausages. Go early, when locals shop. I could not confirm New Year's Eve hours (the usual weekday hours are about 06:00–18:00).</p></li>
+    <li class="leg"><span class="mode tram">tram 2</span><span>along the Danube from Fővám tér to Kossuth Lajos tér · 18 min · 500 HUF</span></li>
+    <li><span class="t num">10:45</span><span class="d"></span><div class="row"><h4>Hungarian Parliament, 45-min tour</h4><span class="cost num">14,000 HUF non-EEA · 7,000 HUF EEA</span></div><p>Prices from the official site, in force from 1 January 2026. Another guide lists 8,000/4,000 HUF, so confirm when you book. Arrive 30 min early for security with passports. Open 08:00–16:00 in December.</p></li>
+    <li class="leg"><span class="mode">walk</span><span>Október 6. utca · 15 min · 1.3 km</span></li>
+    <li class="eat"><span class="t num">12:30</span><span class="d"></span><div class="row"><h4><span class="kind">eat</span>Kisharang Étkezde, Október 6. utca 17</h4><span class="cost num">≈ 3,000–4,500 HUF</span></div><p>A tiny place with three tables and a counter, a 5-min walk from the flat. Reported as cash only. Have a two-course set, then a final coffee.</p></li>
+    <li class="leg"><span class="mode">walk</span><span>to the flat · 8 min · collect bags</span></li>
+    <li><span class="t num">13:45</span><span class="d"></span><div class="row"><h4>Bus 100E from Deák Ferenc tér to the airport</h4><span class="cost num">7,500 HUF for 3</span></div><p>Arrive about 14:30–14:45. A taxi is a good fallback if the bus is full.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Where to eat like a local</h2>
+  <p class="small" style="margin-top:0">An <i>étkezde</i> or <i>kifőzde</i> is a lunch canteen for people who work nearby: short menus, often in Hungarian, set lunches, cash. A meal costs a fraction of a tourist restaurant.</p>
+  <div class="cards">
+    <div class="box"><h3>Kádár Étkezde</h3><p class="small">Klauzál tér 9 · Day 1 lunch</p><p>The most famous canteen in the city. Tue–Sat, lunch only. Specials around 4,300 HUF. Reported cash only.</p></div>
+    <div class="box"><h3>Akácfa Étkezde</h3><p class="small">Akácfa utca · Day 2 lunch</p><p>Mon–Fri 11:00–15:15. Very low prices, generous plates, lots of locals.</p></div>
+    <div class="box"><h3>Kisharang Étkezde</h3><p class="small">Október 6. utca 17 · Day 3 lunch</p><p>Tiny, near the Basilica. Two courses at a low price. Cash only.</p></div>
+    <div class="box"><h3>Frici Papa Kifőzde</h3><p class="small">Király utca 55 · Day 1 dinner</p><p>Hearty, classic dishes in the evening. Mixed reviews, so lower your expectations for the goulash.</p></div>
+    <div class="box"><h3>Kőleves</h3><p class="small">Kazinczy utca 41 · Day 2 dinner</p><p>A step up in price and polish. Modern Hungarian cooking. Book a table.</p></div>
+    <div class="box"><h3>Tourist-trap tip</h3><p>Avoid Váci utca for meals. A good place has the menu in Hungarian first. Check whether 12.5% service is already on the bill before you tip.</p></div>
+  </div>
+  <p class="small">I took the hours from guides, not from the restaurants. Check on Google Maps or by phone, especially for 30–31 December.</p>
+</section>
+
+<section>
+  <h2>The local guide on Day 2</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Option</th><th>Price (as listed)</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><b>Absolute Walking Tours</b><br><span class="small">Budapest-based, private tours</span></td><td>Their site shows <b>from €69 per person</b> for a 3.5–4 h private tour with a strudel stop, and another page shows <b>€220</b> for a 4 h private tour.</td><td>The two figures don't match, so ask for a written quote for 3 people on 30 Dec.</td></tr>
+      <tr><td><b>Tours by Locals</b><br><span class="small">independent licensed guides</span></td><td>3 h private tours are listed at <b>$209–244 for the whole group</b> (≈ €180–210). A half-day Buda Castle walk is from <b>$301</b> (≈ €260).</td><td>Profiles I saw: Kristóf K. (Buda Castle walk with folk music), Dóra S., Andrea K. I haven't vetted them. Check reviews and the licence.</td></tr>
+      <tr><td><b>Free / tip-based walk</b><br><span class="small">freetour.com, GuruWalk</span></td><td>No fixed price. A tip of <b>€10–15 each</b> is usual.</td><td>A group walk, not private. Good for a basic orientation, but you can't set the route. Book early for winter.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="verdict"><b>My pick:</b> a private licensed guide for 3.5 h on Castle Hill, budget €200–260 for the three of you (≈ €70–85 each). Ask for the guide's licence number, the exact meeting point, whether tickets are included, and whether a tip is expected. All prices above are as listed online, and none is a confirmed 2026 quote.</div>
+</section>
+
+<section>
+  <h2>Rough budget per person</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Item</th><th>HUF</th><th>≈ €</th></tr></thead>
+    <tbody>
+      <tr><td>Airport bus, both ways</td><td class="num">5,000</td><td class="num">13</td></tr>
+      <tr><td>Local rides</td><td class="num">3,000</td><td class="num">8</td></tr>
+      <tr><td>Parliament (non-EEA; EEA is half)</td><td class="num">14,000</td><td class="num">36</td></tr>
+      <tr><td>Széchenyi bath</td><td class="num">14,000</td><td class="num">36</td></tr>
+      <tr><td>Basilica church, treasury and terrace</td><td class="num">6,800</td><td class="num">18</td></tr>
+      <tr><td>Private guide, your share</td><td class="num">≈ 30,000</td><td class="num">≈ 78</td></tr>
+      <tr><td>Food: 3 lunches, 2 dinners, snacks and markets</td><td class="num">≈ 36,000</td><td class="num">≈ 94</td></tr>
+      <tr><td><b>Total, excluding flights and the flat</b></td><td class="num"><b>≈ 109,000</b></td><td class="num"><b>≈ 283</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Without the guide the total is about €205 each. The Dohány interior would add 14,500 HUF each.</p>
+</section>
+
+<section>
+  <h2>Check before you go</h2>
+  <ul class="plain">
+    <li>I took the prices and hours from web sources. Several were out of date or contradicted each other, and I mark those above. Confirm anything you pay for.</li>
+    <li>Holiday opening times for 30 and 31 December were not published for most places. The Parliament is closed on 24–26 Dec and 1 Jan, and the Széchenyi bath is usually open but with shorter hours on 31 Dec.</li>
+    <li>Pickpockets work the Christmas markets and the metro. Keep phones and wallets in front pockets.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Sources</h2>
+  <ul class="plain small">
+    <li><a href="https://bkk.hu/en/travel-information/airport-express/">BKK, Airport Express 100E</a> · <a href="https://bkk.hu/en/travel-information/taxi-services/">BKK, taxi services</a> · <a href="https://bkk.hu/en/tickets-and-passes/prices/travelcards/">BKK, travel cards</a></li>
+    <li><a href="https://www.parlament.hu/web/visitors/ticket-prices">Parliament, ticket prices</a> · <a href="https://konyvtar.parlament.hu/web/visitors/purchasing-tickets">purchasing</a> · <a href="https://konyvtar.parlament.hu/web/visitors/opening-hours">opening hours</a></li>
+    <li><a href="https://www.bkv.hu/en/buda_castle_funicular">BKV, Castle funicular</a> · <a href="https://www.szechenyibath.hu/faq">Széchenyi bath FAQ</a> · <a href="https://dailynewshungary.com/budapest-baths-price-rises-2026/">bath price rises 2026</a></li>
+    <li><a href="https://www.trvlogue.com/en/st-stephens-basilica-budapest-tickets">Basilica tickets guide</a> · <a href="https://hungaryunlocked.com/dohany-street-synagogue-budapest-guide/">Dohány Synagogue guide</a> · <a href="https://www.inyourpocket.com/hungary/budapest/events/budapest-christmas-markets">Christmas markets 2026</a></li>
+    <li><a href="https://www.absolutetours.com/service-page/budapest-private-walking-tour">Absolute Walking Tours</a> · <a href="https://www.toursbylocals.com/tours/hungary/budapest">Tours by Locals</a> · <a href="https://www.freetour.com/budapest">Freetour Budapest</a></li>
+    <li><a href="https://www.timeout.com/hu/budapest/hirek/ujranyitott-a-legendas-kadar-etkezde-a-klauzal-teren-102025">Kádár Étkezde reopening</a> · <a href="https://offbeatbudapest.com/places/akacfa-etkezde">Akácfa Étkezde</a></li>
+  </ul>
+</section>
+</main>
+<footer class="wrap">Prices are in Hungarian forints at roughly 385 HUF to the euro, as listed online in December 2026.</footer>
